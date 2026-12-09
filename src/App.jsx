@@ -1,8 +1,7 @@
 import './App.css';
 import Stack from '@mui/material/Stack';
 import { useState } from 'react';
-import { LoginForm } from './components/SignForm/LoginForm';
-import { RegistrationForm } from './components/SignForm/RegistrationForm';
+import { SignForm } from './components/SignForm/SignForm';
 
 function App() {
   const [user, setUser] = useState(true);
@@ -14,7 +13,7 @@ function App() {
         justifyContent: 'center',
       }}
     >
-      {user ? <LoginForm setUser={setUser} /> : <RegistrationForm setUser={setUser} />}
+      <SignForm />
     </Stack>
   );
 }
