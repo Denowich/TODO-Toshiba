@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { SignForm } from './components/SignForm/SignForm';
 
 function App() {
-  const [user, setUser] = useState(true);
+  const [user, setUser] = useState();
 
   return (
     <Stack
@@ -13,7 +13,7 @@ function App() {
         justifyContent: 'center',
       }}
     >
-      <SignForm />
+      {user ? <div>{user.name}</div> : <SignForm setUser={setUser} />}
     </Stack>
   );
 }
