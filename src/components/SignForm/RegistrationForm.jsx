@@ -1,7 +1,7 @@
 import { Button, Stack, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
 
-export const RegistrationForm = (props) => {
+export const RegistrationForm = () => {
   const [data, setData] = useState('');
   const [pass, setPass] = useState('');
 
@@ -11,10 +11,6 @@ export const RegistrationForm = (props) => {
 
   const handlePassChange = (e) => {
     setPass(e.target.value);
-  };
-
-  const handleLoginClick = () => {
-    props.setUser(true);
   };
 
   return (
@@ -46,9 +42,7 @@ export const RegistrationForm = (props) => {
           value={pass}
         />
 
-        <Button variant='contained' onClick={handleLoginClick}>
-          Зарегистрироваться
-        </Button>
+        <Button variant='contained'>Зарегистрироваться</Button>
       </Stack>
     </div>
   );
