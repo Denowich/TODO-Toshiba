@@ -1,9 +1,12 @@
 import { Button, Stack, TextField, Typography } from '@mui/material';
+import { useSnackbar } from 'notistack';
 import { useState } from 'react';
 
 export const LoginForm = (props) => {
   const [data, setData] = useState('');
   const [pass, setPass] = useState('');
+
+  const { enqueueSnackbar } = useSnackbar();
 
   const handleLoginChange = (e) => {
     setData(e.target.value);
@@ -15,9 +18,9 @@ export const LoginForm = (props) => {
 
   const handleLoginClick = () => {
     if ((data == 'aaa') & (pass == 'zzz')) {
-      props.setUser({ name: 'Hello Admin!' });
+      props.setUser(enqueueSnackbar('Hello, Admin!', { variant: 'success' }));
     } else {
-      alert('Неверный логин или пароль !');
+      enqueueSnackbar('Неверный логин или пароль !', { variant: 'error' });
     }
   };
 
